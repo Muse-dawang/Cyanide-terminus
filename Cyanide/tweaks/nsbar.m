@@ -305,7 +305,19 @@ static void nsbar_apply_overlay_style(uint64_t label)
         double radius = kNSBarWinH / 2.0;
         double borderWidth = 0.0;
         r_send_double_main(layer, "setCornerRadius:", radius);
-        r_msg2_main(layer, "setMasksToBounds:", 1, 0, 0, 0);
+        r_msg2_main(layer, "setMasksToBounds:", 0, 0, 0, 0);
+        // Adaptive readability on transparent background: dark shadow
+        // keeps white text visible on light wallpapers/apps.
+        if (!r_is_objc_ptr(gNSBarUIColorClass)) gNSBarUIColorClass = r_class("UIColor");
+        if (r_is_objc_ptr(gNSBarUIColorClass)) {
+            uint64_t shadowColor = r_msg2_main(gNSBarUIColorClass, "blackColor", 0, 0, 0, 0);
+            if (r_is_objc_ptr(shadowColor)) {
+                uint64_t cgShadow = r_msg2_main(shadowColor, "CGColor", 0, 0, 0, 0);
+                if (cgShadow) r_msg2_main(layer, "setShadowColor:", cgShadow, 0, 0, 0);
+            }
+        }
+        r_send_double_main(layer, "setShadowOpacity:", 0.85);
+        r_send_double_main(layer, "setShadowRadius:", 2.0);
         r_send_double_main(layer, "setBorderWidth:", borderWidth);
         uint64_t borderColor = nsbar_pill_border_color();
         if (r_is_objc_ptr(borderColor)) {
