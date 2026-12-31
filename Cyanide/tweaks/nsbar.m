@@ -303,7 +303,7 @@ static void nsbar_apply_overlay_style(uint64_t label)
     uint64_t layer = r_msg2_main(label, "layer", 0, 0, 0, 0);
     if (r_is_objc_ptr(layer)) {
         double radius = kNSBarWinH / 2.0;
-        double borderWidth = 0.5;
+        double borderWidth = 0.0;
         r_send_double_main(layer, "setCornerRadius:", radius);
         r_msg2_main(layer, "setMasksToBounds:", 1, 0, 0, 0);
         r_send_double_main(layer, "setBorderWidth:", borderWidth);
@@ -698,7 +698,7 @@ static bool nsbar_install_overlay(NSString *text, NSBarPosition position)
 
     if (r_is_objc_ptr(UIColor)) {
         double labelColorStart = nsbar_now_seconds();
-        uint64_t black = r_msg2_main(UIColor, "blackColor", 0, 0, 0, 0);
+        uint64_t black = r_msg2_main(UIColor, "clearColor", 0, 0, 0, 0);
         uint64_t white = r_msg2_main(UIColor, "whiteColor", 0, 0, 0, 0);
         if (r_is_objc_ptr(black)) r_msg2_main(label, "setBackgroundColor:", black, 0, 0, 0);
         if (r_is_objc_ptr(white)) r_msg2_main(label, "setTextColor:", white, 0, 0, 0);
